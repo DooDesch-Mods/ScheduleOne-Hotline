@@ -1,5 +1,7 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 
 namespace Hotline.Panels
 {
@@ -9,6 +11,7 @@ namespace Hotline.Panels
     {
         public string Id;
         public string Label;
+        public Assembly Owner;
         public Action Run;
     }
 
@@ -17,6 +20,7 @@ namespace Hotline.Panels
     {
         public string Id;
         public string Label;
+        public Assembly Owner;
         public Func<bool> Get;
         public Action<bool> Set;
     }
@@ -33,6 +37,7 @@ namespace Hotline.Panels
         public string Id;
         public string Label;
         public string Unit;
+        public Assembly Owner;
         public double Min;
         public double Max;
         public double Step;
@@ -70,6 +75,7 @@ namespace Hotline.Panels
     {
         public string Id;
         public string Title;
+        public Assembly TitleOwner;
         public bool HasLog;
         public readonly List<Func<string>> Texts = new List<Func<string>>(2);
         public readonly List<ActionItem> Actions = new List<ActionItem>(4);
@@ -101,13 +107,14 @@ namespace Hotline.Panels
             if (string.IsNullOrEmpty(id)) id = "misc";
             if (!_byId.TryGetValue(id, out PanelModel p))
             {
-                p = new PanelModel { Id = id, Title = string.IsNullOrEmpty(title) ? id : title };
+                p = new PanelModel { Id = id, Title = string.IsNullOrEmpty(title) ? id : title, TitleOwner = string.IsNullOrEmpty(title) ? null : Owner.Caller() };
                 _byId[id] = p;
                 _panels.Add(p);
             }
             else if (!string.IsNullOrEmpty(title))
             {
                 p.Title = title;
+                p.TitleOwner = Owner.Caller();
             }
             return p;
         }
@@ -131,7 +138,7 @@ namespace Hotline.Panels
         {
             if (run == null || string.IsNullOrEmpty(actionId)) return;
             PanelModel p = GetOrCreate(panelId, null);
-            var item = new ActionItem { Id = actionId, Label = label ?? actionId, Run = run };
+            var item = new ActionItem { Id = actionId, Label = label ?? actionId, Owner = Owner.Caller(), Run = run };
             // replace any existing action with the same id (deterministic re-registration)
             p.Actions.RemoveAll(a => a.Id == actionId);
             p.Actions.Add(item);
@@ -142,7 +149,7 @@ namespace Hotline.Panels
         {
             if (get == null || set == null || string.IsNullOrEmpty(toggleId)) return;
             PanelModel p = GetOrCreate(panelId, null);
-            var item = new ToggleItem { Id = toggleId, Label = label ?? toggleId, Get = get, Set = set };
+            var item = new ToggleItem { Id = toggleId, Label = label ?? toggleId, Owner = Owner.Caller(), Get = get, Set = set };
             p.Toggles.RemoveAll(t => t.Id == toggleId);
             p.Toggles.Add(item);
             _toggles[toggleId] = item;
@@ -162,6 +169,7 @@ namespace Hotline.Panels
                 Id = sliderId,
                 Label = label ?? sliderId,
                 Unit = unit ?? "",
+                Owner = Owner.Caller(),
                 Min = min,
                 Max = max,
                 Step = step > 0d ? step : 0d,
