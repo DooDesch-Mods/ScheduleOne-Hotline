@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -201,13 +202,13 @@ namespace Hotline.UI
             string kind = KindOf(id);
             if (kind == "overview")
             {
-                Label(innerW, scroll, bodyRect, ref localY, "<b>Hotline</b>  -  toggle a mod's panel");
+                Label(innerW, scroll, bodyRect, ref localY, "<b>Hotline</b>  -  " + L10n.T("toggle a mod's panel"));
                 IReadOnlyList<PanelModel> panels = PanelRegistry.All;
                 if (panels.Count == 0)
-                    Label(innerW, scroll, bodyRect, ref localY, "<color=#8a8f9e>no mod panels registered yet</color>");
+                    Label(innerW, scroll, bodyRect, ref localY, "<color=#8a8f9e>" + L10n.T("no mod panels registered yet") + "</color>");
                 for (int i = 0; i < panels.Count; i++)
-                    Button(id, innerW, scroll, bodyRect, ref localY, panels[i].Title, 3, panels[i].Id, WindowLayout.IsVisible(panels[i].Id));
-                Button(id, innerW, scroll, bodyRect, ref localY, "Timeline (logs)", 3, "timeline", WindowLayout.IsVisible("timeline"));
+                    Button(id, innerW, scroll, bodyRect, ref localY, L10n.TFor(panels[i].TitleOwner, panels[i].Title), 3, panels[i].Id, WindowLayout.IsVisible(panels[i].Id));
+                Button(id, innerW, scroll, bodyRect, ref localY, L10n.T("Timeline (logs)"), 3, "timeline", WindowLayout.IsVisible("timeline"));
             }
             else if (kind == "timeline")
             {
@@ -216,14 +217,14 @@ namespace Hotline.UI
             else
             {
                 PanelModel p = PanelRegistry.Get(id);
-                if (p == null) { Label(innerW, scroll, bodyRect, ref localY, "(panel gone)"); return; }
+                if (p == null) { Label(innerW, scroll, bodyRect, ref localY, L10n.T("(panel gone)")); return; }
                 Label(innerW, scroll, bodyRect, ref localY, Text("panel:" + id));
                 for (int i = 0; i < p.Actions.Count; i++)
-                    Button(id, innerW, scroll, bodyRect, ref localY, p.Actions[i].Label, 1, p.Actions[i].Id, false);
+                    Button(id, innerW, scroll, bodyRect, ref localY, L10n.TFor(p.Actions[i].Owner, p.Actions[i].Label), 1, p.Actions[i].Id, false);
                 for (int i = 0; i < p.Toggles.Count; i++)
                 {
                     bool on = PanelRegistry.GetToggle(p.Toggles[i].Id);
-                    Button(id, innerW, scroll, bodyRect, ref localY, (on ? "[x] " : "[ ] ") + p.Toggles[i].Label, 2, p.Toggles[i].Id, on);
+                    Button(id, innerW, scroll, bodyRect, ref localY, (on ? "[x] " : "[ ] ") + L10n.TFor(p.Toggles[i].Owner, p.Toggles[i].Label), 2, p.Toggles[i].Id, on);
                 }
                 for (int i = 0; i < p.Sliders.Count; i++) Slider(id, innerW, scroll, bodyRect, ref localY, p.Sliders[i]);
                 for (int i = 0; i < p.Images.Count; i++) Image(id + ":" + i, innerW, scroll, bodyRect, ref localY);
@@ -244,8 +245,8 @@ namespace Hotline.UI
             if (s == null) return;
 
             double val = PanelRegistry.GetSliderValue(s.Id);
-            string caption = s.Label + "  <b>" + Format(val, s.Step) + "</b>"
-                           + (string.IsNullOrEmpty(s.Unit) ? "" : " " + s.Unit);
+            string caption = L10n.TFor(s.Owner, s.Label) + "  <b>" + Format(val, s.Step) + "</b>"
+                           + (string.IsNullOrEmpty(s.Unit) ? "" : " " + L10n.TFor(s.Owner, s.Unit));
             Label(innerW, scroll, bodyRect, ref localY, caption);
 
             float trackW = Mathf.Max(60f, innerW);
@@ -536,7 +537,7 @@ namespace Hotline.UI
             List<LogEntry> es = LogHub.Channel(channel, n);
             if (es.Count == 0) return "";
             var sb = new StringBuilder(256);
-            Line(sb, "<b>log</b>");
+            Line(sb, "<b>" + L10n.T("log") + "</b>");
             for (int i = 0; i < es.Count; i++) AppendLogLine(sb, es[i], false);
             return sb.ToString();
         }
@@ -544,7 +545,7 @@ namespace Hotline.UI
         private static string BuildTimelineText(int n)
         {
             List<LogEntry> es = LogHub.Timeline(n);
-            if (es.Count == 0) return "(no log output yet)";
+            if (es.Count == 0) return L10n.T("(no log output yet)");
             var sb = new StringBuilder(1024);
             for (int i = 0; i < es.Count; i++) AppendLogLine(sb, es[i], true);
             return sb.ToString();
@@ -568,9 +569,9 @@ namespace Hotline.UI
         private static string TitleOf(string id)
         {
             if (id == "overview") return "Hotline";
-            if (id == "timeline") return "Timeline (all logs)";
+            if (id == "timeline") return L10n.T("Timeline (all logs)");
             PanelModel p = PanelRegistry.Get(id);
-            return p != null ? p.Title : id;
+            return p != null ? L10n.TFor(p.TitleOwner, p.Title) : id;
         }
 
         private static float GetScroll(string id) => _scroll.TryGetValue(id, out float v) ? v : 0f;

@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -188,7 +189,7 @@ namespace Hotline.Hotkeys
             // null title so an existing panel keeps its own.
             PanelRegistry.RegisterPanel(mod, null);
             string actionId = mod + ":key-" + key;
-            PanelRegistry.RegisterAction(mod, actionId, "Press " + key, () => RequestPress(key, mod));
+            PanelRegistry.RegisterAction(mod, actionId, L10n.T("Press {0}", key), () => RequestPress(key, mod));
             Core.Log?.Msg($"[hotline] discovered hotkey {key} polled by '{mod}' -> added a button to its overlay panel.");
             LogHub.Write("Hotline", 0, $"discovered {key} ({mod})");
         }

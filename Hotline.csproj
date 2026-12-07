@@ -84,6 +84,8 @@
 
 
   <!-- Mod loader references -->
+  <!-- Shared gettext-style localization (DooDesch.Localization.L10n); after the Workspace Remove above. -->
+  <Import Project="$(WorkspaceLibPath)/../build/L10n.props" Condition="Exists('$(WorkspaceLibPath)/../build/L10n.props')" />
   <ItemGroup>
     <Reference Include="MelonLoader">
       <HintPath>$(MelonLoaderPath)/MelonLoader.dll</HintPath>
