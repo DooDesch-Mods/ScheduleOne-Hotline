@@ -2,6 +2,8 @@
 
 > 🛟 **Need help or found a bug?** Get support at [support.doodesch.de/hotline](https://support.doodesch.de/hotline).
 
+> 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2239) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Hotline/releases/latest).
+
 > **One overlay and one key for every mod's HUD.** Press F6 to open a single in-game overlay where every mod
 > gets a clean, draggable panel - buttons, toggles, readouts, logs. Hotline even auto-catches mods that grab
 > function keys (F1-F12) and turns them into clickable buttons, so two mods stop fighting over the same key.
