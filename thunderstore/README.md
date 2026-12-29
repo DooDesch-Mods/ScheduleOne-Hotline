@@ -1,5 +1,8 @@
 # Hotline - One Hotkey for Every Mod's HUD
 
+> ⚠️ **Deprecated.** Hotline gets no further updates and none of my mods use it anymore.
+> For a phone app or your own mod UI, use [Sideload](https://www.nexusmods.com/schedule1/mods/2360). [Snitch](https://www.nexusmods.com/schedule1/mods/2222) draws its own overlay with it.
+
 > 🛟 **Need help or found a bug?** Get support at [support.doodesch.de/hotline](https://support.doodesch.de/hotline).
 
 > 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2239) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Hotline/releases/latest).
