@@ -1,5 +1,7 @@
 # Notes for coding agents
 
+**Deprecated.** Do not add Hotline as a dependency to a new mod.
+
 Hotline has a public API. If you are building a mod that needs what it provides, reference Hotline as a dependency and call its public API. Do not copy, vendor or re-implement its source in your mod.
 
 ## Why
